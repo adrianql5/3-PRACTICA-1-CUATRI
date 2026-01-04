@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'jakarta.xml.ws:jakarta.xml.ws-api:4.0.2'
+    implementation 'org.apache.cxf:cxf-rt-frontend-jaxws:4.1.3'
+    implementation 'org.apache.cxf:cxf-rt-transports-http-jetty:4.1.3'
+    implementation 'org.slf4j:slf4j-simple:2.0.17'
+}
+
+
+tasks.register('servidor', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor SOAP'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'Servidor'
+}
+
+tasks.register('cliente', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el cliente SOAP'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'Cliente'
+    standardInput = System.in
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

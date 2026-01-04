@@ -1,0 +1,46 @@
+Copyright (c) 2025 Adrián Quiroga Linares Lectura y referencia permitidas; reutilización y plagio prohibidos
+
+1. Tras matar los procesos anteriores, ejecuta una instancia de test1 en foreground (primer plano) y utiliza CNTL-Z y bg para pasarlo a background (segundo plano). Vuélvelo a pasar a foreground con fg y m´atalo con CNTL-C. Comprueba con top que no ha quedado ninguna instancia en ejecución.
+
+Comandos ejecutados:
+  ./test1 
+  CNTL-Z
+  bg 
+  CNTL-C
+  top 
+
+Se aprecia como se mueve de foreground a background y como con top ha desaparecido tras hacer CNTL-C.
+
+2.Ejecuta en background una instancia de test1 y otra de test2. Compara con top los recursos consumidos por ambos procesos. ¿En qu´e se diferencia test2?
+
+Comandos ejecutados:
+  ./test1 &
+  ./test2 &
+  top
+
+- Test2 solo genera un proceso, por lo que usa la mitad de CPU que test1
+- Test2 usa mucha más memoria 1.5GB y test1 17Mb
+- Test2 está en estado S (hiebernando/durmiendo) y test1 en estado R (ejecutando/activo)
+
+3. Mata ambos procesos. Ejecuta de nuevo el proceso test2 con strace -c durante un minuto, más o menos. A continuación, detenlo con CTRL-C e inspecciona la salida de strace.
+
+¿Qué syscall tiene un mayor número de llamadas? (la operación de cada syscall se puede consultar con el comando man).
+La syscall con más llamdas es mmap (111), que crea un nuevo mapeado en el espacio de direcciones virtuales del proceso.
+
+¿Qué significa? ¿Coincide con los datos observados con top?
+Si puesto que llamar a mmap tantas veces puede implicar un elevado consumo de memoria, que fue lo que observé tras usar top.
+
+
+4. Ejecuta de nuevo strace sobre test2 sin la opción -c. Considera válidas las llamadas aunque den errores al reservar memoria (el programa se ha diseñado así para no ralentizar al ordenador).
+
+Examina las llamadas de reserva de memoria y una vez estabilizada la situación determina la memoria en bytes que se está solicitando reservar en cada llamada ¿cuántas páginas de memoria se reservan en cada llamada?
+
+Nota: para conocer el tamaño de la página utiliza getconf PAGESIZE
+
+El tamaño de página es 4096 bytes.
+
+Cuando se estabiliza la situación tenemos la siguiente llamada.
+
+mmap(0x7ffcbedf8d10, 536870912, PROT_NONE, MAP_FILE, -1, 0) = -1 EBADF (Descriptor de fichero erróneo)
+
+Donde 536870912 es el número de bytes que intenta reservar nmap, lo que son 2^29 bytes, entre 2^12 bytes que tiene la página, nos da 2^17 páginas.

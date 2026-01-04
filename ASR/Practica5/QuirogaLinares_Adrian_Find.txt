@@ -1,0 +1,9 @@
+Copyright (c) 2025 Adrián Quiroga Linares Lectura y referencia permitidas; reutilización y plagio prohibidos
+
+find pruebas -type d -perm -2
+
+find pruebas \( -type f -name "*.txt" -perm 444 \) -o \( -type d -name "*.bak" -perm 444 \)
+
+find pruebas -name "*.tex" ! -path "pruebas/*/mal/*"
+
+find pruebas -mtime +180 -exec cp {} pruebas/antiguos/ \; -print

@@ -1,0 +1,29 @@
+Copyright (c) 2025 Adrián Quiroga Linares Lectura y referencia permitidas; reutilización y plagio prohibidos
+
+;datos apartado 1.1
+
+(assert (nombre Juanjo))
+(assert (nombre Juan))
+(assert (apellido-1 Cruz))
+(assert (apellido-1 Perez))
+(assert (apellido-2 Lopez))
+(assert (nombre Federico))
+(assert (apellido-1 Perez))
+(assert (apellido-2 Jimenez))
+
+;no se produce ningún error, el duplicado solo lo ignora
+
+;reglas apartado 1.2
+(defrule regla-nombre
+   (nombre ?nombre)
+   =>
+   (printout t "Tu nombre de pila es " ?nombre crlf))
+
+
+(defrule regla-nombre-completo
+   (nombre ?nombre)
+   (apellido-1 ?apellido1)
+   (apellido-2 ?apellido2)
+   =>
+   (printout t "Te llamas " ?nombre " " ?apellido1 " " ?apellido2 crlf))
+

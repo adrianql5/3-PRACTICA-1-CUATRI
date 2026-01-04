@@ -1,0 +1,101 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.adrianql5'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // RabbitMQ
+    implementation 'com.rabbitmq:amqp-client:5.20.0'
+
+    // GSON para JSON
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Web Scraping
+    implementation 'org.jsoup:jsoup:1.17.2'
+    implementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+
+    implementation 'org.seleniumhq.selenium:selenium-chrome-driver:4.27.0'
+    implementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+
+    // Testing
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'servidor.Servidor'
+}
+
+// Tareas de ejecución
+tasks.register('servidor', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor de alertas'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass.set('servidor.Servidor')
+    standardInput = System.in
+}
+
+
+
+tasks.register('cliente', JavaExec) {
+    group = 'application'
+    description = 'Ejecuta la interfaz gráfica del cliente'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass.set('cliente.ClienteApp')
+    jvmArgs '-Djava.awt.headless=false'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+
+jar {
+    manifest {
+        attributes(
+                'Main-Class': 'servidor.Servidor',
+                'Implementation-Title': 'Sistema de Alertas Financieras',
+                'Implementation-Version': version
+        )
+    }
+}
+
+tasks.register('fatJar', Jar) {
+    group = 'build'
+    description = 'Genera un JAR ejecutable con dependencias (uber/fat jar) sin Shadow'
+    archiveClassifier.set('all')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from(sourceSets.main.output)
+
+    // Incluir dependencias
+    dependsOn(configurations.runtimeClasspath)
+    from({
+        configurations.runtimeClasspath.get().collect { it.isDirectory() ? it : zipTree(it) }
+    })
+
+    manifest {
+        attributes(
+                'Main-Class': 'servidor.Servidor',
+                'Implementation-Title': 'Sistema de Alertas Financieras',
+                'Implementation-Version': version
+        )
+    }
+}

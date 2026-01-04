@@ -1,0 +1,24 @@
+Copyright (c) 2025 Adrián Quiroga Linares Lectura y referencia permitidas; reutilización y plagio prohibidos
+
+1. Como usuario, ejecuta strace -c ./test3 durante unos 20 segundos. Detenlo con CTRL-C y observa la salida de strace. ¿Qué syscall tiene un mayor número de llamadas? ¿Qué significa?
+La llamada es write con 4409 llamadas y se utiliza para escribir datos en archivos o dispositivos, por lo que probablemente esté escribiendo información en algún archivo. 
+
+2. Ejecuta de nuevo test3 sin strace, pero en foreground. Inspecciona el directorio de /proc para ese proceso y, en función de la información que nos proporcionan los descriptores de fichero en este directorio, averigua los ficheros o seudoficheros a los que está accediendo el programa (se necesitará ver hacia a dónde apuntan los enlaces simbólicos).
+
+Tras encontrar el PID y ejecutar ls -l /proc/<PID>/fd
+
+lrwx------ adrianql adrianql 64 B Tue Oct 14 20:19:14 2025  0 ⇒ /dev/pts/0
+lrwx------ adrianql adrianql 64 B Tue Oct 14 20:19:14 2025  1 ⇒ /dev/pts/0
+lrwx------ adrianql adrianql 64 B Tue Oct 14 20:19:14 2025  2 ⇒ /dev/pts/0
+l-wx------ adrianql adrianql 64 B Tue Oct 14 20:19:14 2025  3 ⇒ /tmp/hola.txt
+
+- Los descriptores `0`, `1` y `2` apuntan al terminal `/dev/pts/0`, que corresponde a la entrada estándar, salida estándar y salida de errores.
+- El descriptor `3` apunta a `/tmp/hola.txt`, indicando que el programa está accediendo a este archivo para escritura.
+
+El programa está usando como recursos la terminal y el archivo `/tmp/hola.txt`.
+
+3. Intenta detener test3 con CTRL-C. Luego inténtalo con kill -KILL pid. ¿Qué señales se están enviando en cada caso y por qué este comportamiento? (Pista: el código fuente contiene una l´ınea signal(SIGINT,SIG IGN)).
+
+Al presionar CTRL-C se envía la señal SIGINT que puede ser procesada e ignorada en el código mediante un manejador, por eso al presionarlo el proceso no para. Sin embarlo kill -KILL <pid> envía la señal SIGKILL qué no puede ser ignorada ni manejada por lo que el proceso termina.
+
+

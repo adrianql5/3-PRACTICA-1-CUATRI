@@ -1,0 +1,39 @@
+Copyright (c) 2025 Adrián Quiroga Linares Lectura y referencia permitidas; reutilización y plagio prohibidos
+
+1. Busca con APT el paquete que contiene al comando killall e instala este paquete y también strace, at, dump y bsdmainutils
+
+Comandos ejecutados:
+  sudo apt update
+  sudo apt install apt-file
+  apt-file update
+  apt-file search bin/killall
+
+Salida del comando de búsqueda:
+  psmisc: /usr/bin/killall
+  sysvinit-utils: /usr/sbin/killall5
+
+Por lo tanto, el comando killall pertenece al paquete psmisc.
+
+Instalación de los paquetes requeridos:
+  sudo apt install psmisc strace at dump bsdmainutils
+
+2. Determina el número de núcleos lógicos (incluyendo el hyperthreading) que tiene nuestro procesador leyendo el archivo /proc/cpuinfo o ejecutando los comandos nproc o lscpu.
+
+Comando ejecutado:
+  nproc
+
+Salida:
+  16
+
+Esto indica que mi procesador tiene 16 núcleos lógicos (incluyendo posibles hilos por hyperthreading).
+
+
+3. Ejecuta el programa test1 en background (si es necesario ponle permiso de ejecución, chmod +x test*) y examina su ejecución con el comando top. Pulsa f y selecciona para visualizar el n´ucleo en el que se est´an ejecutando los procesos y el número de hilos que tienen los procesos. ¿Cuántos procesos e hilos crea el programa test1? ¿En qué núcleo se ejecutan?
+
+Comandos ejecutados:
+  ./test1 &
+  top
+
+Dentro de top, presiono la tecla 'f' para acceder a la gestión de las columnas y selecciono 'P' (núcleo lógico) y 'nTH' (número de hilos).
+La salida muestra que hay 2 procesos ejecutando el programa test1, y que cada uno de ellos tiene 3 hilos.
+El primer proceso se ejecuta en el núcleo 15 y el segundo en el núcleo 12.

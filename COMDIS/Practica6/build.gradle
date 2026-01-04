@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.adrianql5'
+version = '1.0. 0'
+
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation files('libs/jade.jar')
+}
+
+application {
+    mainClass = 'jade.Boot'
+}
+
+task runSubasta(type: JavaExec) {
+    group = 'application'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'jade.Boot'
+    args = [
+            '-gui',
+            'vendedor1:agentes.VendedorAgent',
+            'comprador1:agentes.CompradorAgent',
+            'comprador2:agentes.CompradorAgent',
+            'comprador3:agentes.CompradorAgent'
+    ]
+}

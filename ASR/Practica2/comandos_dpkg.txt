@@ -1,0 +1,11 @@
+Copyright (c) 2025 Adrián Quiroga Linares Lectura y referencia permitidas; reutilización y plagio prohibidos
+
+1. dpkg -l 'b*s'
+2. dpkg -S /usr/bin/yes
+3. sudo dpkg-reconfigure tzdata
+4. wget http://ftp.es.debian.org/debian/pool/main/w/why3/why3_1.8.2-1_amd64.deb
+	sudo dpkg -i why3_1.8.2-1_amd.deb
+	dpkg -l | grep why3
+	dpkg -s why3
+	dpkg -L why3
+	sudo dpkg --purge why3

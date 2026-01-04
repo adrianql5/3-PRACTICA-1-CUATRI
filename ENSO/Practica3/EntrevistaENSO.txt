@@ -1,0 +1,48 @@
+Entrevistador: Buenas tardes, gracias por reunirse con nosotros. Para empezar, ¿cuál es el
+objetivo principal que esperan lograr con el nuevo software?
+
+Cliente: Nuestro objetivo es tener una plataforma desde la que podamos gestionar todas nuestras máquinas expendedoras y la logística asociada, como reposiciones, reparaciones, mantenimiento y personal para optimizar costes y mejorar la calidad de servicio.
+
+Entrevistador: ¿Qué información desean monitorizar en tiempo real de cada máquina? 
+
+Cliente: Necesitamos conocer los niveles de stock de cada producto y los posibles fallos técnicos de las máquinas. 
+
+Entrevistador: En relación a reposiciones, reparaciones y mantenimientos, ¿cómo desean que el sistema determine la prioridad?
+
+Cliente: Queremos que la prioridad se base en la urgencia de la intervención, la proximidad del técnico y la importancia de la ubicación de la máquina. Ponderando esos valores esperamos que se determine automáticamente la prioridad de la urgencia para estandarizar un procedimiento común para todas las máquinas.
+
+Entrevistador: Sabemos que existen furgonetas para reparto de productos y cambio monetario, y técnicos en scooters para intervenciones rápidas. ¿El sistema debe asignar rutas diferenciadas según el tipo de tarea?
+
+Cliente: Sí, exactamente. Las rutas para reposición no pueden ser iguales a las de intervenciones técnicas. Debe asignar a la persona adecuada en función del tipo de servicio.
+
+Entrevistador: ¿El sistema debe mostrar la geoposición en tiempo real de técnicos y reponedores en un mapa o solo calcular rutas óptimas?
+
+Cliente: La idea es que el sistema calcule automáticamente las rutas óptimas, y en caso de una urgencia la ruta se actualice dinámicamente. Si se puede lograr eso con una medida menos costosa que la obtención constante de la geoposición de los trabajadores estupendo.
+
+Entrevistador: Mencionan que quieren adoptar un modelo Just-In-Time (JIT) para proveedores.
+¿Qué grado de automatización esperan? 
+
+Cliente: Queremos que el sistema pueda solicitar la reposición directamente al proveedor cuando detecte niveles bajos o según previsiones de consumo. Si es posible, nos gustaría evitar almacenar producto en nuestros almacenes y que el proveedor lo envíe directamente a la máquina.
+
+Entrevistador: Una vez se realiza una reposición, ¿qué actualización automática esperan del
+inventario?
+
+Cliente: Debe quedar trazado el stock de nuestros almacenes, por lo que al emplearse nuestra mercancía debe descontarse del inventario
+
+Entrevistador: Además del área operativa, desean automatizar gestión de personal, nóminas,
+control horario, y gestión administrativa y financiera. ¿Estas funcionalidades deben integrarse con las operativas de campo? 
+
+Cliente: Sí, la idea es que todo esté conectado. Si se hace un servicio debe facturarse automáticamente. Si un técnico trabajo horas extras, el registro debe reflejarse en nómina. La idea es un único sistema conjunto.
+
+Entrevistador: ¿Qué nivel de automatización esperan en la gestión financiera?
+
+Cliente: Como mínimo factura automática a clientes por cada intervención realizada, registro y validación de facturas de proveedores, gestión de vencimientos y control de pagos. Si es posible, previsiones financieras basadas en histórico.
+
+Entrevistador: ¿Tienen una fecha objetivo o hitos de entrega obligatorios? 
+
+Cliente: Queremos un primer prototipo funcional lo antes posible para poder evaluar internamente la plataforma y comenzar con pruebas en campo. Cuanto antes podamos empezar a digitalizar procesos, mejor.
+
+Entrevistador: Perfecto. Muchas gracias por la información proporcionada. Con esto
+prepararemos la propuesta técnica y el documento de requisitos. Nos pondremos en contacto para revisarlo con ustedes en breve. 
+
+Cliente: De acuerdo. Quedamos a la espera. Gracias a vosotros.

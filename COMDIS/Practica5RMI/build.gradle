@@ -1,0 +1,74 @@
+plugins{
+    id 'java'
+    id 'application'
+}
+
+group = 'es.usc.practica5'
+version = '1.0-SNAPSHOT'
+
+repositories{
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+    implementation 'org.seleniumhq.selenium:selenium-chrome-driver:4.27.0'
+    implementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+    implementation 'com.formdev:flatlaf:3.5.2'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+application {
+    mainClass = 'servidor.Servidor'
+}
+
+tasks.withType(JavaExec).configureEach {
+    jvmArgs(
+            '--enable-native-access=ALL-UNNAMED',
+            '--add-opens', 'java.base/java.lang=ALL-UNNAMED',
+            '--add-opens', 'java.base/java.util=ALL-UNNAMED'
+    )
+}
+
+task servidor(type: JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor de alertas IBEX-35'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'servidor.Servidor'
+    systemProperty 'file.encoding', 'UTF-8'
+    jvmArgs('-Xmx512m')
+}
+
+task cliente(type: JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el cliente de alertas IBEX-35'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'cliente.Cliente'
+    systemProperty 'file.encoding', 'UTF-8'
+    jvmArgs('-Xmx512m')
+}
+
+task ayuda {
+    group = 'application'
+    description = 'Muestra la ayuda de las tareas personalizadas'
+    doLast {
+        println()
+        println 'Tareas personalizadas disponibles:'
+        println ' ./gradlew servidor : Ejecuta el servidor de alertas IBEX-35'
+        println ' ./gradlew cliente  : Ejecuta el cliente de alertas IBEX-35'
+        println()
+    }
+}
+
