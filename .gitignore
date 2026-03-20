@@ -9,4 +9,25 @@
 /IA/.config/
 /IA/.cache/
 /TALF/JFLAP.jar/
+/Chat/
 
+# IDEs and editor metadata
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Java and Gradle
+*.class
+build/
+out/
+.gradle/
+
+# Logs and local artifacts
+*.log
+brave-browser
